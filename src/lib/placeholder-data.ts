@@ -126,18 +126,6 @@ export const dashboardStats = [
     change: '-1.2%',
     changeType: 'negative' as const,
   },
-  {
-    title: 'Active Projects',
-    value: '7',
-    change: '+1',
-    changeType: 'positive' as const,
-  },
-  {
-    title: 'Harvests This Year',
-    value: '2',
-    change: 'On track',
-    changeType: 'neutral' as const,
-  },
 ];
 
 export const performanceChartData = {

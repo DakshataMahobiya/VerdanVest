@@ -9,7 +9,7 @@ import { Separator } from '@/components/ui/separator';
 export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-8">
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2">
         {dashboardStats.map((stat) => (
           <StatsCard
             key={stat.title}
