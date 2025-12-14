@@ -1,6 +1,8 @@
+
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { generateForecast } from '@/app/dashboard/price-forecasting/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -34,7 +36,7 @@ function SubmitButton() {
 
 export function ForecastAnalyzer() {
   const initialState = { data: null, error: null };
-  const [state, formAction] = useFormState(generateForecast, initialState);
+  const [state, formAction] = useActionState(generateForecast, initialState);
   const cropOptions = investmentProjects.map(p => p.title);
   const recommendation = state.data?.recommendation;
 

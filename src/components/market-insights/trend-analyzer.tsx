@@ -1,6 +1,8 @@
+
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { analyzeTrends } from '@/app/dashboard/market-insights/actions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -30,7 +32,7 @@ function SubmitButton() {
 
 export function TrendAnalyzer() {
   const initialState = { summary: '', error: null };
-  const [state, formAction] = useFormState(analyzeTrends, initialState);
+  const [state, formAction] = useActionState(analyzeTrends, initialState);
 
   return (
     <div className="space-y-6">

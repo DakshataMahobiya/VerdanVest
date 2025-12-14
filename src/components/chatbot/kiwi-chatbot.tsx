@@ -1,7 +1,8 @@
+
 'use client';
 
-import React, { useState } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import React, { useState, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -41,7 +42,7 @@ function SubmitButton() {
 export function KiwiChatbot() {
   const [open, setOpen] = useState(false);
   const initialState = { messages: [] as Message[], error: null };
-  const [state, formAction] = useFormState(sendMessage, initialState);
+  const [state, formAction] = useActionState(sendMessage, initialState);
   const formRef = React.useRef<HTMLFormElement>(null);
 
   const handleFormAction = async (formData: FormData) => {
