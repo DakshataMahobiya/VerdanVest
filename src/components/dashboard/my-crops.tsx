@@ -1,3 +1,4 @@
+
 'use client';
 import {
   Card,
@@ -14,9 +15,6 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { IndianRupee, TrendingUp, TrendingDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
-import { useEffect } from 'react';
-import { userInvestments } from '@/lib/placeholder-data';
 
 
 type UserInvestment = {

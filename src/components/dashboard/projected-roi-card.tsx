@@ -1,8 +1,9 @@
+
 'use client';
 
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection } from 'firebase/firestore';
-import { investmentProjects, userInvestments } from '@/lib/placeholder-data';
+import { investmentProjects } from '@/lib/placeholder-data';
 import { StatsCard } from './stats-card';
 import {
   Tooltip,
@@ -13,8 +14,6 @@ import {
 import { Skeleton } from '../ui/skeleton';
 import { cn } from '@/lib/utils';
 import { IndianRupee, TrendingUp, TrendingDown } from 'lucide-react';
-import { useEffect } from 'react';
-import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 
 type UserInvestment = {
