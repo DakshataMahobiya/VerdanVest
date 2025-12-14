@@ -52,7 +52,7 @@ export const investmentProjects = [
   },
     {
     id: '7',
-    title: 'Basmati Rice Cultivation',
+    title: 'Basmati Rice',
     description: 'Cultivation of premium Basmati rice known for its aroma and long grains.',
     roi: 20,
     risk: 'Medium',
@@ -186,10 +186,10 @@ export const performanceChartConfig = {
 } satisfies Parameters<typeof Bar | typeof Line>[0]['dataKey'];
 
 export const resourceUtilizationData = [
-  { name: 'Water', value: 45, fill: 'hsl(var(--chart-1))' },
-  { name: 'Fertilizer', value: 30, fill: 'hsl(var(--chart-2))' },
-  { name: 'Pesticides', value: 15, fill: 'hsl(var(--chart-3))' },
-  { name: 'Energy', value: 10, fill: 'hsl(var(--chart-4))' },
+  { name: 'Water', value: 45, fill: 'var(--color-water)' },
+  { name: 'Fertilizer', value: 30, fill: 'var(--color-fertilizer)' },
+  { name: 'Pesticides', value: 15, fill: 'var(--color-pesticides)' },
+  { name: 'Energy', value: 10, fill: 'var(--color-energy)' },
 ];
 
 export const resourceUtilizationConfig = {
@@ -198,15 +198,19 @@ export const resourceUtilizationConfig = {
   },
   water: {
     label: 'Water',
+    color: 'hsl(var(--chart-1))',
   },
   fertilizer: {
     label: 'Fertilizer',
+    color: 'hsl(var(--chart-2))',
   },
   pesticides: {
     label: 'Pesticides',
+    color: 'hsl(var(--chart-3))',
   },
   energy: {
     label: 'Energy',
+    color: 'hsl(var(--chart-4))',
   },
 } satisfies Parameters<typeof Pie>[0]['dataKey'];
 

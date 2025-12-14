@@ -72,7 +72,7 @@ export function ResourceUtilizationChart(props: ComponentProps<typeof Card>) {
                 }}
               />
               {resourceUtilizationData.map((entry) => (
-                <Cell key={`cell-${entry.name}`} fill={entry.fill} />
+                <Cell key={`cell-${entry.name}`} fill={`var(--color-${entry.name.toLowerCase()})`} />
               ))}
             </Pie>
             <ChartLegend
