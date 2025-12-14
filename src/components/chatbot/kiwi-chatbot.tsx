@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState, useActionState } from 'react';
+import React, { useState, useActionState, useEffect } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import {
@@ -44,11 +44,21 @@ export function KiwiChatbot() {
   const initialState = { messages: [] as Message[], error: null };
   const [state, formAction] = useActionState(sendMessage, initialState);
   const formRef = React.useRef<HTMLFormElement>(null);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
 
   const handleFormAction = async (formData: FormData) => {
     formAction(formData);
     formRef.current?.reset();
   };
+  
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <>

@@ -18,12 +18,18 @@ import Link from 'next/link';
 import { useUser, useAuth } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
+import { useState, useEffect } from 'react';
 
 export function Header() {
   const pathname = usePathname();
   const { user } = useUser();
   const auth = useAuth();
   const router = useRouter();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleLogout = async () => {
     if (auth) {
@@ -51,6 +57,7 @@ export function Header() {
         <SidebarTrigger className="md:hidden" />
         <h1 className="hidden text-xl font-semibold md:block font-headline">{getPageTitle(pathname)}</h1>
       </div>
+      {isClient && (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="relative h-9 w-9 rounded-full">
@@ -89,6 +96,7 @@ export function Header() {
             </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+      )}
     </header>
   );
 }
