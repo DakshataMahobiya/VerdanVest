@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -14,14 +14,12 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { useUser, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -57,20 +55,29 @@ export default function ProfilePage() {
 
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
-    values: profileData || {
+    defaultValues: {
       firstName: '',
       lastName: '',
-      email: user?.email || '',
+      email: '',
       phoneNumber: '',
       state: '',
       district: '',
       soilType: '',
-      profilePictureUrl: user?.photoURL || 'https://picsum.photos/seed/user/100/100',
-    },
-    resetOptions: {
-      keepValues: false,
+      profilePictureUrl: '',
     },
   });
+
+  useEffect(() => {
+    if (profileData) {
+      form.reset(profileData);
+    } else if (user) {
+      form.reset({
+        ...form.getValues(),
+        email: user.email || '',
+        profilePictureUrl: user.photoURL || `https://picsum.photos/seed/${user.uid}/100/100`,
+      });
+    }
+  }, [profileData, user, form]);
 
   const onSubmit = (data: ProfileFormValues) => {
     if (!user || !docRef) return;
@@ -110,7 +117,7 @@ export default function ProfilePage() {
                 <Button variant="outline" type="button">Change Photo</Button>
               </div>
 
-              {isLoading ? (
+              {isLoading && !profileData ? (
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
                     <Skeleton className="h-10" />
@@ -161,7 +168,7 @@ export default function ProfilePage() {
                       <FormItem>
                         <FormLabel>Email</FormLabel>
                         <FormControl>
-                          <Input placeholder="Email" type="email" {...field} />
+                          <Input placeholder="Email" type="email" {...field} readOnly />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -223,7 +230,7 @@ export default function ProfilePage() {
                   />
                 </div>
               )}
-              <Button type="submit" disabled={isLoading}>Update Profile</Button>
+              <Button type="submit" disabled={form.formState.isSubmitting || isLoading}>Update Profile</Button>
             </form>
           </Form>
         </CardContent>
