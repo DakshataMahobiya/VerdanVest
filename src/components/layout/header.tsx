@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -14,11 +15,20 @@ import { Button } from '@/components/ui/button';
 import { LogOut, User, Settings } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { useUser } from '@/firebase';
+import { useUser, useAuth } from '@/firebase';
+import { signOut } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
 
 export function Header() {
   const pathname = usePathname();
   const { user } = useUser();
+  const auth = useAuth();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await signOut(auth);
+    router.push('/login');
+  };
 
   const getPageTitle = (path: string) => {
     if (path.startsWith('/dashboard/investments')) return 'Investment Projects';
@@ -41,7 +51,7 @@ export function Header() {
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="relative h-9 w-9 rounded-full">
             <Avatar className="h-9 w-9">
-              <AvatarImage src={user?.photoURL || "https://picsum.photos/seed/user/100/100"} alt="User" />
+              <AvatarImage src={user?.photoURL || `https://picsum.photos/seed/${user?.uid}/100/100`} alt="User" />
               <AvatarFallback>{user?.email?.[0]?.toUpperCase() || 'U'}</AvatarFallback>
             </Avatar>
           </Button>
@@ -69,12 +79,10 @@ export function Header() {
             </DropdownMenuItem>
           </Link>
           <DropdownMenuSeparator />
-           <Link href="/login" passHref>
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={handleLogout}>
               <LogOut className="mr-2" />
               <span>Log out</span>
             </DropdownMenuItem>
-          </Link>
         </DropdownMenuContent>
       </DropdownMenu>
     </header>

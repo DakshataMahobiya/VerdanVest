@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -36,9 +37,8 @@ export function AppSidebar() {
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} legacyBehavior passHref>
+              <Link href={item.href}>
                 <SidebarMenuButton
-                  as="a"
                   isActive={pathname === item.href}
                   tooltip={{ children: item.label }}
                 >
@@ -54,24 +54,24 @@ export function AppSidebar() {
         <Separator className="my-2" />
         <SidebarMenu>
            <SidebarMenuItem>
-             <Link href="/dashboard/profile" legacyBehavior passHref>
-                <SidebarMenuButton as="a" isActive={pathname === '/dashboard/profile'} tooltip={{ children: 'Profile' }}>
+             <Link href="/dashboard/profile">
+                <SidebarMenuButton isActive={pathname === '/dashboard/profile'} tooltip={{ children: 'Profile' }}>
                   <User />
                   <span>Profile</span>
                 </SidebarMenuButton>
               </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-             <Link href="/dashboard/notifications" legacyBehavior passHref>
-                <SidebarMenuButton as="a" isActive={pathname === '/dashboard/notifications'} tooltip={{ children: 'Notifications' }}>
+             <Link href="/dashboard/notifications">
+                <SidebarMenuButton isActive={pathname === '/dashboard/notifications'} tooltip={{ children: 'Notifications' }}>
                   <Bell />
                   <span>Notifications</span>
                 </SidebarMenuButton>
               </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-              <Link href="/dashboard/settings" legacyBehavior passHref>
-                <SidebarMenuButton as="a" isActive={pathname === '/dashboard/settings'} tooltip={{ children: 'Settings' }}>
+              <Link href="/dashboard/settings">
+                <SidebarMenuButton isActive={pathname === '/dashboard/settings'} tooltip={{ children: 'Settings' }}>
                   <Settings />
                   <span>Settings</span>
                 </SidebarMenuButton>
