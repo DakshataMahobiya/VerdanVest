@@ -17,7 +17,6 @@ import { usePathname } from 'next/navigation';
 
 const navItems = [
   { href: '/dashboard', icon: Home, label: 'Home' },
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/dashboard/investments', icon: Sprout, label: 'Investments' },
   { href: '/dashboard/market-insights', icon: LineChart, label: 'Market Insights' },
   { href: '/dashboard/price-forecasting', icon: BrainCircuit, label: 'Price Forecasting' },
