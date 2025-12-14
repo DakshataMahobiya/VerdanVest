@@ -1,3 +1,4 @@
+
 import type { Bar, Line, Pie } from 'recharts';
 import { Droplet, Leaf, Sun, Thermometer, Wind } from 'lucide-react';
 import { PlaceHolderImages } from './placeholder-images';
@@ -104,6 +105,50 @@ export const investmentProjects = [
     currentPrice: 1200,
     lastYearPrice: 1100,
     priceHistory: generatePriceHistory(1200, 6),
+  },
+  {
+    id: '8',
+    title: 'Mustard Farming',
+    description: 'High-quality mustard cultivation for oil production and culinary uses.',
+    roi: 16,
+    risk: 'Low',
+    imageId: 'project-mustard',
+    currentPrice: 5400,
+    lastYearPrice: 5200,
+    priceHistory: generatePriceHistory(5400, 8),
+  },
+  {
+    id: '9',
+    title: 'Sugarcane Plantation',
+    description: 'Large-scale sugarcane farming for sugar and biofuel production.',
+    roi: 17,
+    risk: 'Medium',
+    imageId: 'project-sugarcane',
+    currentPrice: 350,
+    lastYearPrice: 330,
+    priceHistory: generatePriceHistory(350, 9),
+  },
+  {
+    id: '10',
+    title: 'Cotton Cultivation',
+    description: 'Growing high-quality cotton for the textile industry.',
+    roi: 21,
+    risk: 'Medium',
+    imageId: 'project-cotton',
+    currentPrice: 7000,
+    lastYearPrice: 6800,
+    priceHistory: generatePriceHistory(7000, 10),
+  },
+  {
+    id: '11',
+    title: 'Potato Farming',
+    description: 'Cultivation of potatoes for fresh markets and processing.',
+    roi: 14,
+    risk: 'Low',
+    imageId: 'project-potato',
+    currentPrice: 1500,
+    lastYearPrice: 1450,
+    priceHistory: generatePriceHistory(1500, 11),
   },
 ];
 

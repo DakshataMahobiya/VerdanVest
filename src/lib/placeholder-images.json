@@ -41,6 +41,30 @@
       "description": "Avocado orchard with fruit-laden trees",
       "imageUrl": "https://images.unsplash.com/photo-1757898419796-e471282770cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhdm9jYWRvJTIwb3JjaGFyZHxlbnwwfHx8fDE3NjU2OTI2MTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "avocado orchard"
+    },
+    {
+      "id": "project-mustard",
+      "description": "Bright yellow mustard field in bloom",
+      "imageUrl": "https://images.unsplash.com/photo-1555396546-4340509825b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXN0YXJkJTIwZmllbGR8ZW58MHx8fHwxNzY1NzE4MjIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mustard field"
+    },
+    {
+      "id": "project-sugarcane",
+      "description": "Tall sugarcane stalks in a field",
+      "imageUrl": "https://images.unsplash.com/photo-1620052596428-c2800537033b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdWdhcmNhbmUlMjBmaWVsZHxlbnwwfHx8fDE3NjU3MTgyMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sugarcane field"
+    },
+    {
+      "id": "project-cotton",
+      "description": "Cotton bolls ready for harvest in a field",
+      "imageUrl": "https://images.unsplash.com/photo-1619989373204-f78f35213f5c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3R0b24lMjBmaWVsZHxlbnwwfHx8fDE3NjU3MTgyMjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cotton field"
+    },
+    {
+      "id": "project-potato",
+      "description": "A field of potato plants with green leaves",
+      "imageUrl": "https://images.unsplash.com/photo-1597380628913-259d870c97e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwb3RhdG8lMjBmaWVsZHxlbnwwfHx8fDE3NjU3MTgyMjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "potato field"
     }
   ]
 }
