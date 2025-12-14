@@ -14,9 +14,11 @@ import { Button } from '@/components/ui/button';
 import { LogOut, User, Settings } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { useUser } from '@/firebase';
 
 export function Header() {
   const pathname = usePathname();
+  const { user } = useUser();
 
   const getPageTitle = (path: string) => {
     if (path.startsWith('/dashboard/investments')) return 'Investment Projects';
@@ -39,17 +41,17 @@ export function Header() {
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="relative h-9 w-9 rounded-full">
             <Avatar className="h-9 w-9">
-              <AvatarImage src="https://picsum.photos/seed/user/100/100" alt="User" />
-              <AvatarFallback>U</AvatarFallback>
+              <AvatarImage src={user?.photoURL || "https://picsum.photos/seed/user/100/100"} alt="User" />
+              <AvatarFallback>{user?.email?.[0]?.toUpperCase() || 'U'}</AvatarFallback>
             </Avatar>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-56" align="end" forceMount>
           <DropdownMenuLabel className="font-normal">
             <div className="flex flex-col space-y-1">
-              <p className="text-sm font-medium leading-none">Agri Investor</p>
+              <p className="text-sm font-medium leading-none">{user?.displayName || 'Agri Investor'}</p>
               <p className="text-xs leading-none text-muted-foreground">
-                investor@example.com
+                {user?.email || 'investor@example.com'}
               </p>
             </div>
           </DropdownMenuLabel>

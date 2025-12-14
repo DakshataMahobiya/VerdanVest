@@ -1,7 +1,6 @@
 {
   "entities": {
     "UserProfile": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "UserProfile",
       "type": "object",
       "description": "Represents a user's profile within the VerdantVest application.",
@@ -27,18 +26,22 @@
           "type": "string",
           "description": "The user's phone number."
         },
-        "address": {
-          "type": "string",
-          "description": "The user's physical address."
-        },
         "profilePictureUrl": {
           "type": "string",
           "description": "URL to the user's profile picture.",
           "format": "uri"
         },
-        "bio": {
+        "state": {
           "type": "string",
-          "description": "A short biography or description of the user."
+          "description": "The state where the user's farm is located."
+        },
+        "district": {
+          "type": "string",
+          "description": "The district where the user's farm is located."
+        },
+        "soilType": {
+          "type": "string",
+          "description": "The type of soil on the user's farm."
         }
       },
       "required": [
@@ -56,24 +59,11 @@
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/users/{userId}/profile",
-        "definition": {
-          "entityName": "UserProfile",
-          "schema": {
-            "$ref": "#/backend/entities/UserProfile"
-          },
-          "description": "Stores user profile information. The path enforces ownership (only the authenticated user can read/write their profile).",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user.  This MUST match the authenticated user's UID."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The Firestore structure is designed to support user profile updates while adhering to the principles of Authorization Independence, Clarity of Intent, DBAC, and QAPs. User profiles are stored under the `/users/{userId}/profile` path, ensuring path-based ownership and simplifying security rules. This structure avoids hierarchical authorization dependencies, as access control is determined solely by the `userId` in the path and authenticated user's `uid`. It achieves Authorization Independence because there is no need to `get()` parent document to authorize the subcollection. QAPs are inherently supported as each user profile is isolated under the user's ID, allowing secure list operations without filtering based on document content."
+    "/users/{userId}/profile/{profileId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores user profile information. The path enforces ownership (only the authenticated user can read/write their profile)."
+    }
   }
 }
