@@ -99,6 +99,17 @@ service cloud.firestore {
         allow update: if isExistingOwner(userId) && hasValidProfileDataForUpdate();
         allow delete: if isExistingOwner(userId);
       }
+
+       /**
+       * @description Secures a user's investment documents.
+       * @path /users/{userId}/investments/{investmentId}
+       * @allow (read, write) User 'user_abc' accessing their own investment data at `/users/user_abc/investments/inv_123`.
+       * @deny (read, write) User 'user_xyz' trying to access data at `/users/user_abc/investments/inv_123`.
+       * @principle User-owned data model, only the owner can manage their investments.
+       */
+      match /investments/{investmentId} {
+        allow read, write: if isOwner(userId);
+      }
     }
   }
 }

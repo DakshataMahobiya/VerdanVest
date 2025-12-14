@@ -107,6 +107,12 @@ export const investmentProjects = [
   },
 ];
 
+export const userInvestments = [
+  { id: 'inv1', projectId: '1', amountInvested: 500000, dateInvested: '2023-08-15' },
+  { id: 'inv2', projectId: '7', amountInvested: 750000, dateInvested: '2023-09-01' },
+  { id: 'inv3', projectId: '4', amountInvested: 300000, dateInvested: '2023-10-20' },
+];
+
 export const dashboardStats = [
   {
     title: 'Total Investment',

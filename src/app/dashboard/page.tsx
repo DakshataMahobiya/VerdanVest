@@ -2,7 +2,9 @@ import { StatsCard } from '@/components/dashboard/stats-card';
 import { PerformanceChart } from '@/components/dashboard/performance-chart';
 import { ResourceUtilizationChart } from '@/components/dashboard/resource-utilization-chart';
 import { EnvironmentalConditions } from '@/components/dashboard/environmental-conditions';
+import { MyCrops } from '@/components/dashboard/my-crops';
 import { dashboardStats } from '@/lib/placeholder-data';
+import { Separator } from '@/components/ui/separator';
 
 export default function DashboardPage() {
   return (
@@ -18,6 +20,9 @@ export default function DashboardPage() {
           />
         ))}
       </div>
+      
+      <MyCrops />
+      <Separator />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         <PerformanceChart className="lg:col-span-2" />

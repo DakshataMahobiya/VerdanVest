@@ -50,6 +50,31 @@
         "lastName",
         "email"
       ]
+    },
+    "UserInvestment": {
+      "title": "UserInvestment",
+      "type": "object",
+      "description": "Represents a user's investment in an agricultural project.",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "description": "The ID of the investment project."
+        },
+        "amountInvested": {
+          "type": "number",
+          "description": "The amount of money the user has invested."
+        },
+        "dateInvested": {
+          "type": "string",
+          "format": "date",
+          "description": "The date the investment was made."
+        }
+      },
+      "required": [
+        "projectId",
+        "amountInvested",
+        "dateInvested"
+      ]
     }
   },
   "auth": {
@@ -64,6 +89,12 @@
         "$ref": "#/entities/UserProfile"
       },
       "description": "Stores user profile information. The path enforces ownership (only the authenticated user can read/write their profile)."
+    },
+    "/users/{userId}/investments/{investmentId}": {
+      "schema": {
+        "$ref": "#/entities/UserInvestment"
+      },
+      "description": "Stores the user's investments in various projects. Only the user can access their own investments."
     }
   }
 }
