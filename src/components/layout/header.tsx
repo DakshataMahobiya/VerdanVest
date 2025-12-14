@@ -13,6 +13,7 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { LogOut, User, Settings } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 
 export function Header() {
   const pathname = usePathname();
@@ -21,6 +22,9 @@ export function Header() {
     if (path.startsWith('/dashboard/investments')) return 'Investment Projects';
     if (path.startsWith('/dashboard/market-insights')) return 'Market Insights';
     if (path.startsWith('/dashboard/price-forecasting')) return 'Price Forecasting';
+    if (path.startsWith('/dashboard/profile')) return 'Profile';
+    if (path.startsWith('/dashboard/settings')) return 'Settings';
+    if (path.startsWith('/dashboard/notifications')) return 'Notifications';
     if (path.startsWith('/dashboard')) return 'Personalized Crop Dashboard';
     return 'VerdantVest';
   };
@@ -50,19 +54,25 @@ export function Header() {
             </div>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>
-            <User className="mr-2" />
-            <span>Profile</span>
-          </DropdownMenuItem>
-          <DropdownMenuItem>
-            <Settings className="mr-2" />
-            <span>Settings</span>
-          </DropdownMenuItem>
+          <Link href="/dashboard/profile" passHref>
+            <DropdownMenuItem>
+              <User className="mr-2" />
+              <span>Profile</span>
+            </DropdownMenuItem>
+          </Link>
+          <Link href="/dashboard/settings" passHref>
+            <DropdownMenuItem>
+              <Settings className="mr-2" />
+              <span>Settings</span>
+            </DropdownMenuItem>
+          </Link>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>
-            <LogOut className="mr-2" />
-            <span>Log out</span>
-          </DropdownMenuItem>
+           <Link href="/login" passHref>
+            <DropdownMenuItem>
+              <LogOut className="mr-2" />
+              <span>Log out</span>
+            </DropdownMenuItem>
+          </Link>
         </DropdownMenuContent>
       </DropdownMenu>
     </header>

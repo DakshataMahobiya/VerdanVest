@@ -11,10 +11,9 @@ import {
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/icons/logo';
 import { Separator } from '@/components/ui/separator';
-import { LayoutDashboard, Sprout, LineChart, Bell, Settings, BrainCircuit } from 'lucide-react';
+import { LayoutDashboard, Sprout, LineChart, Bell, Settings, BrainCircuit, User } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -54,17 +53,29 @@ export function AppSidebar() {
       <SidebarFooter className="mt-auto">
         <Separator className="my-2" />
         <SidebarMenu>
-          <SidebarMenuItem>
-             <SidebarMenuButton tooltip={{ children: 'Notifications' }}>
-                <Bell />
-                <span>Notifications</span>
-              </SidebarMenuButton>
+           <SidebarMenuItem>
+             <Link href="/dashboard/profile" legacyBehavior passHref>
+                <SidebarMenuButton as="a" isActive={pathname === '/dashboard/profile'} tooltip={{ children: 'Profile' }}>
+                  <User />
+                  <span>Profile</span>
+                </SidebarMenuButton>
+              </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-              <SidebarMenuButton tooltip={{ children: 'Settings' }}>
-                <Settings />
-                <span>Settings</span>
-              </SidebarMenuButton>
+             <Link href="/dashboard/notifications" legacyBehavior passHref>
+                <SidebarMenuButton as="a" isActive={pathname === '/dashboard/notifications'} tooltip={{ children: 'Notifications' }}>
+                  <Bell />
+                  <span>Notifications</span>
+                </SidebarMenuButton>
+              </Link>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+              <Link href="/dashboard/settings" legacyBehavior passHref>
+                <SidebarMenuButton as="a" isActive={pathname === '/dashboard/settings'} tooltip={{ children: 'Settings' }}>
+                  <Settings />
+                  <span>Settings</span>
+                </SidebarMenuButton>
+              </Link>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
