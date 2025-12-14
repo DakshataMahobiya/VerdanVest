@@ -16,7 +16,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useUser, useDoc, useFirestore, useMemoFirebase } from '@/firebase';
-import { doc, setDoc } from 'firebase/firestore';
+import { doc } from 'firebase/firestore';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import {
   Form,
@@ -28,7 +28,6 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Toaster } from '@/components/ui/toaster';
 import { useToast } from '@/hooks/use-toast';
 
 const profileFormSchema = z.object({
@@ -49,7 +48,6 @@ export default function ProfilePage() {
   const firestore = useFirestore();
   const { toast } = useToast();
 
-  // The document ID will be the user's UID.
   const docRef = useMemoFirebase(
     () => (user ? doc(firestore, `users/${user.uid}/profile`, user.uid) : null),
     [user, firestore]
@@ -74,19 +72,19 @@ export default function ProfilePage() {
     },
   });
 
-  const onSubmit = async (data: ProfileFormValues) => {
-    if (!user) return;
+  const onSubmit = (data: ProfileFormValues) => {
+    if (!user || !docRef) return;
     
     const dataToSave = {
       id: user.uid,
       ...data,
     };
 
-    setDocumentNonBlocking(docRef!, dataToSave, { merge: true });
+    setDocumentNonBlocking(docRef, dataToSave, { merge: true });
     
     toast({
       title: "Profile Updated",
-      description: "Your profile information has been saved.",
+      description: "Your profile information has been successfully saved.",
     });
   };
   
@@ -225,7 +223,7 @@ export default function ProfilePage() {
                   />
                 </div>
               )}
-              <Button type="submit" disabled={form.formState.isSubmitting}>Update Profile</Button>
+              <Button type="submit" disabled={isLoading}>Update Profile</Button>
             </form>
           </Form>
         </CardContent>

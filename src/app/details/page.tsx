@@ -20,13 +20,38 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useRouter } from 'next/navigation';
+import { useUser, useFirestore } from '@/firebase';
+import { doc } from 'firebase/firestore';
+import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { useForm, Controller } from 'react-hook-form';
 
 export default function DetailsPage() {
     const router = useRouter();
+    const { user } = useUser();
+    const firestore = useFirestore();
+    const { control, handleSubmit, register } = useForm({
+      defaultValues: {
+        state: '',
+        district: '',
+        soilType: '',
+      }
+    });
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        router.push('/dashboard');
+    const onSubmit = (data: { state: string; district: string; soilType: string; }) => {
+      if (!user) {
+        // Should not happen if page is protected
+        console.error("No user found");
+        return;
+      }
+
+      const userProfileRef = doc(firestore, `users/${user.uid}/profile`, user.uid);
+      const profileData = {
+        id: user.uid,
+        ...data
+      };
+
+      setDocumentNonBlocking(userProfileRef, profileData, { merge: true });
+      router.push('/dashboard');
     }
 
   return (
@@ -38,37 +63,49 @@ export default function DetailsPage() {
             This information will help us tailor recommendations for you.
           </CardDescription>
         </CardHeader>
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit(onSubmit)}>
             <CardContent className="grid gap-4">
             <div className="grid gap-2">
                 <Label htmlFor="state">State</Label>
-                <Select name="state">
-                <SelectTrigger id="state">
-                    <SelectValue placeholder="Select your state" />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem value="maharashtra">Maharashtra</SelectItem>
-                    <SelectItem value="karnataka">Karnataka</SelectItem>
-                    <SelectItem value="punjab">Punjab</SelectItem>
-                </SelectContent>
-                </Select>
+                <Controller
+                  name="state"
+                  control={control}
+                  render={({ field }) => (
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <SelectTrigger id="state">
+                          <SelectValue placeholder="Select your state" />
+                      </SelectTrigger>
+                      <SelectContent>
+                          <SelectItem value="maharashtra">Maharashtra</SelectItem>
+                          <SelectItem value="karnataka">Karnataka</SelectItem>
+                          <SelectItem value="punjab">Punjab</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  )}
+                />
             </div>
             <div className="grid gap-2">
                 <Label htmlFor="district">District</Label>
-                <Select name="district">
-                <SelectTrigger id="district">
-                    <SelectValue placeholder="Select your district" />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem value="pune">Pune</SelectItem>
-                    <SelectItem value="bangalore">Bangalore</SelectItem>
-                    <SelectItem value="amritsar">Amritsar</SelectItem>
-                </SelectContent>
-                </Select>
+                <Controller
+                  name="district"
+                  control={control}
+                  render={({ field }) => (
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <SelectTrigger id="district">
+                          <SelectValue placeholder="Select your district" />
+                      </SelectTrigger>
+                      <SelectContent>
+                          <SelectItem value="pune">Pune</SelectItem>
+                          <SelectItem value="bangalore">Bangalore</SelectItem>
+                          <SelectItem value="amritsar">Amritsar</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  )}
+                />
             </div>
             <div className="grid gap-2">
-                <Label htmlFor="soil">Soil Type</Label>
-                <Input id="soil" placeholder="e.g., Alluvial, Black, Red" />
+                <Label htmlFor="soilType">Soil Type</Label>
+                <Input id="soilType" placeholder="e.g., Alluvial, Black, Red" {...register("soilType")} />
             </div>
             </CardContent>
             <CardFooter>
