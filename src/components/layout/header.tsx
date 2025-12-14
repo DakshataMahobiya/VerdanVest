@@ -26,14 +26,17 @@ export function Header() {
   const router = useRouter();
 
   const handleLogout = async () => {
-    await signOut(auth);
-    router.push('/login');
+    if (auth) {
+      await signOut(auth);
+      router.push('/login');
+    }
   };
 
   const getPageTitle = (path: string) => {
     if (path.startsWith('/dashboard/investments')) return 'Investment Projects';
     if (path.startsWith('/dashboard/market-insights')) return 'Market Insights';
     if (path.startsWith('/dashboard/price-forecasting')) return 'Price Forecasting';
+    if (path.startsWith('/dashboard/crop-prices')) return 'Crop Prices';
     if (path.startsWith('/dashboard/profile')) return 'Profile';
     if (path.startsWith('/dashboard/settings')) return 'Settings';
     if (path.startsWith('/dashboard/notifications')) return 'Notifications';

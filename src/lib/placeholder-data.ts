@@ -10,6 +10,7 @@ export const investmentProjects = [
     roi: 15,
     risk: 'Low',
     imageId: 'project-wheat',
+    currentPrice: 2050,
   },
   {
     id: '2',
@@ -18,6 +19,7 @@ export const investmentProjects = [
     roi: 18,
     risk: 'Medium',
     imageId: 'project-corn',
+    currentPrice: 2100,
   },
   {
     id: '3',
@@ -26,6 +28,7 @@ export const investmentProjects = [
     roi: 25,
     risk: 'High',
     imageId: 'project-grapes',
+    currentPrice: 8500,
   },
   {
     id: '4',
@@ -34,6 +37,7 @@ export const investmentProjects = [
     roi: 22,
     risk: 'Medium',
     imageId: 'project-soy',
+    currentPrice: 4500,
   },
   {
     id: '5',
@@ -42,6 +46,7 @@ export const investmentProjects = [
     roi: 19,
     risk: 'Low',
     imageId: 'project-olives',
+    currentPrice: 750,
   },
   {
     id: '6',
@@ -50,6 +55,7 @@ export const investmentProjects = [
     roi: 28,
     risk: 'High',
     imageId: 'project-avocado',
+    currentPrice: 1200,
   },
 ];
 
