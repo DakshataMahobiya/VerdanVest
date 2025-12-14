@@ -54,9 +54,9 @@ Using a simulated time-series forecasting model (like Prophet or LSTM), analyze 
 Based on your forecast, decide if the optimal strategy is to "Sell Now" or to "Hold" for a better price within the 30-day window. Provide a justification for your recommendation.
 
 Then, perform a cost-benefit analysis for holding the crop for one week (7 days).
-1.  Calculate the `predictedGainsPerWeek` by comparing the predicted price in 7 days to the current price (day 0 from your forecast, or the most recent historical price).
-2.  Set `storageCostPerWeek` to 50 (for one quintal).
-3.  Provide a concise `analysisSummary` explaining the trade-off. For example: "Holding for 1 week is estimated to cost Rs. 50 in storage but could increase profit by Rs. 75."
+1. Calculate the 'predictedGainsPerWeek' by comparing the predicted price in 7 days to the current price (day 0 from your forecast, or the most recent historical price).
+2. Set 'storageCostPerWeek' to 50 (for one quintal).
+3. Provide a concise 'analysisSummary' explaining the trade-off. For example: "Holding for 1 week is estimated to cost Rs. 50 in storage but could increase profit by Rs. 75."
 
 Finally, provide a day-by-day price forecast for the next 30 days. The price should be a floating-point number.
 `,
