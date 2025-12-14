@@ -98,8 +98,14 @@ export function ForecastAnalyzer() {
               recommendation === 'Hold' && 'bg-amber-50 border-amber-200 dark:bg-amber-950 dark:border-amber-800'
             )}>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 font-headline text-2xl">
-                  {recommendation === 'Sell Now' ? <TrendingUp className="text-green-600 dark:text-green-400" /> : <TrendingDown className="text-amber-600 dark:text-amber-400" />}
+                  <div className="flex justify-center items-center mb-4">
+                    <div className={cn("w-16 h-16 rounded-full flex items-center justify-center",
+                       recommendation === 'Sell Now' ? 'bg-green-500' : 'bg-amber-500'
+                    )}>
+                       {recommendation === 'Sell Now' ? <TrendingUp className="h-8 w-8 text-white" /> : <TrendingDown className="h-8 w-8 text-white" />}
+                    </div>
+                  </div>
+                <CardTitle className="flex items-center justify-center gap-2 font-headline text-2xl">
                   Recommendation: {recommendation}
                 </CardTitle>
               </CardHeader>
