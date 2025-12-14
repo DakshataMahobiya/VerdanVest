@@ -113,21 +113,6 @@ export const userInvestments = [
   { id: 'inv3', projectId: '4', amountInvested: 300000, dateInvested: '2023-10-20' },
 ];
 
-export const dashboardStats = [
-  {
-    title: 'Total Investment',
-    value: '₹9,25,00,000',
-    change: '+12.5%',
-    changeType: 'positive' as const,
-  },
-  {
-    title: 'Projected ROI',
-    value: '19.8%',
-    change: '-1.2%',
-    changeType: 'negative' as const,
-  },
-];
-
 export const performanceChartData = {
   Overall: [
     { month: 'Jan', performance: 65, goal: 80 },

@@ -3,22 +3,20 @@ import { PerformanceChart } from '@/components/dashboard/performance-chart';
 import { ResourceUtilizationChart } from '@/components/dashboard/resource-utilization-chart';
 import { EnvironmentalConditions } from '@/components/dashboard/environmental-conditions';
 import { MyCrops } from '@/components/dashboard/my-crops';
-import { dashboardStats } from '@/lib/placeholder-data';
 import { Separator } from '@/components/ui/separator';
+import { ProjectedROICard } from '@/components/dashboard/projected-roi-card';
 
 export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-8">
       <div className="grid gap-4 md:grid-cols-2">
-        {dashboardStats.map((stat) => (
           <StatsCard
-            key={stat.title}
-            title={stat.title}
-            value={stat.value}
-            change={stat.change}
-            changeType={stat.changeType}
+            title="Total Investment"
+            value="₹9,25,00,000"
+            change="+12.5%"
+            changeType='positive'
           />
-        ))}
+        <ProjectedROICard />
       </div>
       
       <MyCrops />
