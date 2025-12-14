@@ -19,10 +19,11 @@ import { useUser, useAuth } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
+import { Skeleton } from '../ui/skeleton';
 
 export function Header() {
   const pathname = usePathname();
-  const { user } = useUser();
+  const { user, isUserLoading } = useUser();
   const auth = useAuth();
   const router = useRouter();
   const [isClient, setIsClient] = useState(false);
@@ -57,45 +58,48 @@ export function Header() {
         <SidebarTrigger className="md:hidden" />
         <h1 className="hidden text-xl font-semibold md:block font-headline">{getPageTitle(pathname)}</h1>
       </div>
-      {isClient && (
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="relative h-9 w-9 rounded-full">
-            <Avatar className="h-9 w-9">
-              <AvatarImage src={user?.photoURL || `https://picsum.photos/seed/${user?.uid}/100/100`} alt="User" />
-              <AvatarFallback>{user?.email?.[0]?.toUpperCase() || 'U'}</AvatarFallback>
-            </Avatar>
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-56" align="end" forceMount>
-          <DropdownMenuLabel className="font-normal">
-            <div className="flex flex-col space-y-1">
-              <p className="text-sm font-medium leading-none">{user?.displayName || 'Agri Investor'}</p>
-              <p className="text-xs leading-none text-muted-foreground">
-                {user?.email || 'investor@example.com'}
-              </p>
-            </div>
-          </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <Link href="/dashboard/profile" passHref>
-            <DropdownMenuItem>
-              <User className="mr-2" />
-              <span>Profile</span>
-            </DropdownMenuItem>
-          </Link>
-          <Link href="/dashboard/settings" passHref>
-            <DropdownMenuItem>
-              <Settings className="mr-2" />
-              <span>Settings</span>
-            </DropdownMenuItem>
-          </Link>
-          <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={handleLogout}>
-              <LogOut className="mr-2" />
-              <span>Log out</span>
-            </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      
+      {isUserLoading || !isClient ? (
+        <Skeleton className="h-9 w-9 rounded-full" />
+      ) : (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className="relative h-9 w-9 rounded-full">
+              <Avatar className="h-9 w-9">
+                <AvatarImage src={user?.photoURL || `https://picsum.photos/seed/${user?.uid}/100/100`} alt="User" />
+                <AvatarFallback>{user?.email?.[0]?.toUpperCase() || 'U'}</AvatarFallback>
+              </Avatar>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-56" align="end" forceMount>
+            <DropdownMenuLabel className="font-normal">
+              <div className="flex flex-col space-y-1">
+                <p className="text-sm font-medium leading-none">{user?.displayName || 'Agri Investor'}</p>
+                <p className="text-xs leading-none text-muted-foreground">
+                  {user?.email || 'investor@example.com'}
+                </p>
+              </div>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <Link href="/dashboard/profile" passHref>
+              <DropdownMenuItem>
+                <User className="mr-2" />
+                <span>Profile</span>
+              </DropdownMenuItem>
+            </Link>
+            <Link href="/dashboard/settings" passHref>
+              <DropdownMenuItem>
+                <Settings className="mr-2" />
+                <span>Settings</span>
+              </DropdownMenuItem>
+            </Link>
+            <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={handleLogout}>
+                <LogOut className="mr-2" />
+                <span>Log out</span>
+              </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       )}
     </header>
   );
