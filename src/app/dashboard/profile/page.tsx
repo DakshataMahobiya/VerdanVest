@@ -121,13 +121,13 @@ export default function ProfilePage() {
 
               {isLoading && !profileData ? (
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Skeleton className="h-10" />
                     <Skeleton className="h-10" />
                   </div>
                   <Skeleton className="h-10" />
                   <Skeleton className="h-10" />
-                   <div className="grid grid-cols-2 gap-4">
+                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Skeleton className="h-10" />
                     <Skeleton className="h-10" />
                   </div>
@@ -135,7 +135,7 @@ export default function ProfilePage() {
                 </div>
               ) : (
                 <div className="grid gap-4">
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <FormField
                       control={form.control}
                       name="firstName"
@@ -189,7 +189,7 @@ export default function ProfilePage() {
                       </FormItem>
                     )}
                   />
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                      <FormField
                       control={form.control}
                       name="state"
