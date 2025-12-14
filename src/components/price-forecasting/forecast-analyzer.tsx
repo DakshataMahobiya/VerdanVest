@@ -1,0 +1,105 @@
+'use client';
+
+import { useFormState, useFormStatus } from 'react-dom';
+import { generateForecast } from '@/app/dashboard/price-forecasting/actions';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Loader, BrainCircuit, Terminal, TrendingUp, TrendingDown, Info } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { investmentProjects } from '@/lib/placeholder-data';
+import { ForecastChart } from './forecast-chart';
+import { cn } from '@/lib/utils';
+
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <Button type="submit" disabled={pending} className="w-full sm:w-auto">
+      {pending ? (
+        <>
+          <Loader className="mr-2 animate-spin" />
+          Analyzing...
+        </>
+      ) : (
+        <>
+          <BrainCircuit className="mr-2" />
+          Generate Forecast
+        </>
+      )}
+    </Button>
+  );
+}
+
+export function ForecastAnalyzer() {
+  const initialState = { data: null, error: null };
+  const [state, formAction] = useFormState(generateForecast, initialState);
+  const cropOptions = investmentProjects.map(p => p.title);
+  const recommendation = state.data?.recommendation;
+
+  return (
+    <div className="space-y-6">
+      <Card>
+        <CardContent className="p-6">
+          <form action={formAction} className="flex flex-col gap-4 sm:flex-row">
+            <Select name="cropName" required>
+              <SelectTrigger className="flex-grow">
+                <SelectValue placeholder="Select a crop to analyze..." />
+              </SelectTrigger>
+              <SelectContent>
+                {cropOptions.map((crop) => (
+                  <SelectItem key={crop} value={crop}>{crop}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <SubmitButton />
+          </form>
+        </CardContent>
+      </Card>
+      
+      {state.error && (
+        <Alert variant="destructive">
+          <Terminal className="h-4 w-4" />
+          <AlertTitle>Error</AlertTitle>
+          <AlertDescription>{state.error}</AlertDescription>
+        </Alert>
+      )}
+
+      {state.data && (
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 animate-in fade-in-50">
+          <Card className={cn(
+            "lg:col-span-1 flex flex-col items-center justify-center text-center",
+            recommendation === 'Sell Now' && 'bg-green-50 border-green-200 dark:bg-green-950 dark:border-green-800',
+            recommendation === 'Hold' && 'bg-amber-50 border-amber-200 dark:bg-amber-950 dark:border-amber-800'
+          )}>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 font-headline text-2xl">
+                {recommendation === 'Sell Now' ? <TrendingUp className="text-green-600 dark:text-green-400" /> : <TrendingDown className="text-amber-600 dark:text-amber-400" />}
+                Recommendation: {recommendation}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground">{state.data.justification}</p>
+            </CardContent>
+          </Card>
+          
+          <Card className="lg:col-span-2">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 font-headline">
+                <TrendingUp />
+                30-Day Price Forecast
+              </CardTitle>
+              <CardDescription>
+                Projected price trend for the selected crop based on AI analysis.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ForecastChart forecastData={state.data.forecast} />
+            </CardContent>
+          </Card>
+        </div>
+      )}
+    </div>
+  );
+}

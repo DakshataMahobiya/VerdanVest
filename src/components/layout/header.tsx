@@ -20,6 +20,7 @@ export function Header() {
   const getPageTitle = (path: string) => {
     if (path.startsWith('/dashboard/investments')) return 'Investment Projects';
     if (path.startsWith('/dashboard/market-insights')) return 'Market Insights';
+    if (path.startsWith('/dashboard/price-forecasting')) return 'Price Forecasting';
     if (path.startsWith('/dashboard')) return 'Personalized Crop Dashboard';
     return 'VerdantVest';
   };
