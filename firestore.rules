@@ -1,0 +1,104 @@
+/**
+ * Core Philosophy: This ruleset enforces a strict user-ownership model. All user-specific data,
+ * including profile information, is stored within a path structure dedicated to that user. Access
+ * is granted only if the requesting user's authenticated UID matches the user ID in the
+ * document path.
+ *
+ * Data Structure: User data is organized hierarchically under the top-level `users` collection.
+ * Each user has a root document (`/users/{userId}`) which acts as a container for their
+ * subcollections. The user's profile data is stored in the `/users/{userId}/profile` collection.
+ *
+ * Key Security Decisions:
+ * - User Isolation: Users are completely isolated from one another. There is no mechanism
+ *   for one user to read, write, or even discover the existence of another user's data.
+ * - No Public Listing: The top-level `/users` collection is not listable, preventing any
+ *   enumeration of the application's user base.
+ * - Path-Based Security: Authorization is derived directly from the document path (`userId`).
+ *   This avoids costly and slow `get()` calls to other documents for permission checks.
+ *
+ * Denormalization for Authorization: The `UserProfile` document contains an `id` field which
+ * is required to match the `{userId}` from the path. This denormalization ensures relational
+ * integrity and prevents a user from creating a profile under their path but linking it to
+ * another user's ID.
+ *
+ * Structural Segregation: The use of a dedicated `/users/{userId}` path for each user's data
+ * provides strong structural segregation, which is a secure and performant way to manage
+ * private, user-owned data.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper Functions
+
+    /**
+     * Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the authenticated user's UID matches the provided userId.
+     * This is the primary function for verifying resource ownership.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks for ownership on an existing resource. Used for update/delete operations
+     * to prevent acting on documents that don't exist.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * Validates that the incoming profile data on create contains an `id` field
+     * that matches the user's ID from the path, ensuring relational integrity.
+     */
+    function hasValidProfileDataForCreate(userId) {
+      return request.resource.data.id == userId;
+    }
+
+    /**
+     * Validates that the user's `id` field is not being changed during an update.
+     * This preserves the immutable link between the profile and its owner.
+     */
+    function hasValidProfileDataForUpdate() {
+      return request.resource.data.id == resource.data.id;
+    }
+
+
+    /**
+     * @description Governs access to a user's root document. This document acts as a container for user-specific subcollections like 'profile'.
+     * @path /users/{userId}
+     * @allow (create) A newly signed-up user 'user_abc' creating their own document at `/users/user_abc`.
+     * @deny (get) A user 'user_xyz' trying to read the document at `/users/user_abc`.
+     * @principle Enforces that users can only create, read, and modify their own root document, establishing a secure data boundary.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Secures a user's profile documents. A user has full control over the documents in their own profile subcollection but cannot access anyone else's.
+       * @path /users/{userId}/profile/{profileId}
+       * @allow (update) User 'user_abc' updating their own profile document at `/users/user_abc/profile/main_profile`.
+       * @deny (list) User 'user_xyz' attempting to list profiles at `/users/user_abc/profile`.
+       * @principle Restricts all access to a user's own data tree, a core tenet of path-based security for multi-tenant applications.
+       */
+      match /profile/{profileId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && hasValidProfileDataForCreate(userId);
+        allow update: if isExistingOwner(userId) && hasValidProfileDataForUpdate();
+        allow delete: if isExistingOwner(userId);
+      }
+    }
+  }
+}
