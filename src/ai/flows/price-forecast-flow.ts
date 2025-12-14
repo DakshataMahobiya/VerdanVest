@@ -19,6 +19,10 @@ export type PriceForecastInput = z.infer<typeof PriceForecastInputSchema>;
 const PriceForecastOutputSchema = z.object({
   recommendation: z.enum(['Sell Now', 'Hold']).describe('The recommendation to either sell now or hold.'),
   justification: z.string().describe('The reasoning behind the recommendation.'),
+  influencingFactors: z.object({
+    positive: z.array(z.string()).describe('Positive factors supporting the recommendation (e.g., "Rising market demand").'),
+    negative: z.array(z.string()).describe('Negative factors or risks to consider (e.g., "Weekly storage cost").'),
+  }).describe('Key factors influencing the recommendation.'),
   forecast: z.array(z.object({
     day: z.number().describe('The day number from today (e.g., 1, 2, ... 30)'),
     price: z.number().describe('The predicted price for that day.'),
@@ -52,6 +56,8 @@ You have access to the following (simulated) data for {{{cropName}}}:
 Using a simulated time-series forecasting model (like Prophet or LSTM), analyze this data to predict the price trend for {{{cropName}}} over the next 30 days.
 
 Based on your forecast, decide if the optimal strategy is to "Sell Now" or to "Hold" for a better price within the 30-day window. Provide a justification for your recommendation.
+
+Then, identify the key factors that influenced your recommendation. Categorize them into 'positive' (reasons to follow the recommendation) and 'negative' (risks or counter-arguments). Examples: "Strong export demand", "Upcoming festive season", "High storage costs", "Risk of price correction".
 
 Then, perform a cost-benefit analysis for holding the crop for one week (7 days).
 1. Calculate the 'predictedGainsPerWeek' by comparing the predicted price in 7 days to the current price (day 0 from your forecast, or the most recent historical price).

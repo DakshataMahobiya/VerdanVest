@@ -7,11 +7,12 @@ import { generateForecast } from '@/app/dashboard/price-forecasting/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Loader, BrainCircuit, Terminal, TrendingUp, TrendingDown, Info, Banknote, Warehouse, Scale } from 'lucide-react';
+import { Loader, BrainCircuit, Terminal, TrendingUp, TrendingDown, Info, Banknote, Warehouse, Scale, ThumbsUp, ThumbsDown } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { investmentProjects } from '@/lib/placeholder-data';
 import { ForecastChart } from './forecast-chart';
 import { cn } from '@/lib/utils';
+import { InfluencingFactors } from './influencing-factors';
 
 
 function SubmitButton() {
@@ -87,6 +88,10 @@ export function ForecastAnalyzer() {
                 <p className="text-muted-foreground">{state.data.justification}</p>
               </CardContent>
             </Card>
+
+            {state.data.influencingFactors && (
+              <InfluencingFactors factors={state.data.influencingFactors} />
+            )}
 
             {analysis && (
               <Card>
