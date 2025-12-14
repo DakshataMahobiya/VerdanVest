@@ -37,16 +37,6 @@ export function TotalInvestmentCard() {
     isLoading: areInvestmentsLoading,
   } = useCollection<UserInvestment>(investmentsColRef);
 
-   useEffect(() => {
-    if (user && investments?.length === 0) {
-      userInvestments.forEach(investment => {
-        if(investmentsColRef) {
-          addDocumentNonBlocking(investmentsColRef, investment);
-        }
-      });
-    }
-  }, [user, investments, investmentsColRef]);
-
   const isLoading = isUserLoading || areInvestmentsLoading;
 
   const combinedData = investments?.map(investment => {

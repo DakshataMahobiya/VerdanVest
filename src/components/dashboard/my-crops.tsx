@@ -40,18 +40,6 @@ export function MyCrops() {
     isLoading: areInvestmentsLoading,
   } = useCollection<UserInvestment>(investmentsColRef);
 
-  useEffect(() => {
-    if (user && investments?.length === 0) {
-      // Seed placeholder data if no investments exist
-      userInvestments.forEach(investment => {
-        if(investmentsColRef) {
-          addDocumentNonBlocking(investmentsColRef, investment);
-        }
-      });
-    }
-  }, [user, investments, investmentsColRef]);
-
-
   const isLoading = isUserLoading || areInvestmentsLoading;
 
   const combinedData = investments?.map(investment => {

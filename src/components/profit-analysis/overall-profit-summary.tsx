@@ -37,16 +37,6 @@ export function OverallProfitSummary() {
     isLoading: areInvestmentsLoading,
   } = useCollection<UserInvestment>(investmentsColRef);
 
-   useEffect(() => {
-    if (user && investments?.length === 0) {
-      userInvestments.forEach(investment => {
-        if(investmentsColRef) {
-          addDocumentNonBlocking(investmentsColRef, investment);
-        }
-      });
-    }
-  }, [user, investments, investmentsColRef]);
-
   const isLoading = isUserLoading || areInvestmentsLoading;
 
   const combinedData = investments?.map(investment => {
@@ -88,29 +78,35 @@ export function OverallProfitSummary() {
           </div>
         ) : (
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="space-y-1">
-              <p className="text-sm text-muted-foreground">Total Net Profit/Loss</p>
-              <div className={cn(
-                  "text-3xl font-bold font-headline flex items-center",
-                  isPositive ? "text-green-600" : "text-red-600"
-              )}>
-                {isPositive ? <TrendingUp className="mr-2 h-7 w-7" /> : <TrendingDown className="mr-2 h-7 w-7" />}
-                <IndianRupee className="h-7 w-7" />
-                {totalGainLoss.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
-              </div>
-            </div>
-             <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm">
-                <div className="text-muted-foreground">Total Investment</div>
-                <div className="font-medium text-right flex items-center justify-end gap-1">
-                    <IndianRupee className="h-4 w-4" />
-                    {totalInvestment.toLocaleString('en-IN')}
+             {investments && investments.length > 0 ? (
+              <>
+                 <div className="space-y-1">
+                  <p className="text-sm text-muted-foreground">Total Net Profit/Loss</p>
+                  <div className={cn(
+                      "text-3xl font-bold font-headline flex items-center",
+                      isPositive ? "text-green-600" : "text-red-600"
+                  )}>
+                    {isPositive ? <TrendingUp className="mr-2 h-7 w-7" /> : <TrendingDown className="mr-2 h-7 w-7" />}
+                    <IndianRupee className="h-7 w-7" />
+                    {totalGainLoss.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
+                  </div>
                 </div>
-                <div className="text-muted-foreground">Total Current Value</div>
-                <div className="font-medium text-right flex items-center justify-end gap-1">
-                    <IndianRupee className="h-4 w-4" />
-                    {totalCurrentValue.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
+                <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm">
+                    <div className="text-muted-foreground">Total Investment</div>
+                    <div className="font-medium text-right flex items-center justify-end gap-1">
+                        <IndianRupee className="h-4 w-4" />
+                        {totalInvestment.toLocaleString('en-IN')}
+                    </div>
+                    <div className="text-muted-foreground">Total Current Value</div>
+                    <div className="font-medium text-right flex items-center justify-end gap-1">
+                        <IndianRupee className="h-4 w-4" />
+                        {totalCurrentValue.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
+                    </div>
                 </div>
-            </div>
+              </>
+            ) : (
+              <p className="text-center text-muted-foreground w-full py-4">You have no investments to summarize.</p>
+            )}
           </div>
         )}
       </CardContent>
