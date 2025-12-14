@@ -27,6 +27,8 @@ import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { ExternalLink } from 'lucide-react';
+import Link from 'next/link';
 
 
 const detailsFormSchema = z.object({
@@ -85,6 +87,19 @@ const districtsByState: Record<string, { value: string, label: string }[]> = {
     // Add more districts for other states
 };
 
+const stateWebsites: Record<string, { name: string, url: string }[]> = {
+    MH: [
+        { name: 'Maharashtra State Dept. of Agriculture', url: 'https://krishi.maharashtra.gov.in/' },
+        { name: 'MahaAgriNet', url: 'http://www.mahaagri.gov.in/' },
+    ],
+    KA: [
+        { name: 'Karnataka State Dept. of Agriculture', url: 'https://raitamitra.karnataka.gov.in/' },
+    ],
+    PB: [
+        { name: 'Punjab Department of Agriculture', url: 'https://agri.punjab.gov.in/' },
+    ]
+}
+
 
 export default function DetailsPage() {
     const router = useRouter();
@@ -102,6 +117,8 @@ export default function DetailsPage() {
     });
 
     const watchedState = form.watch('state');
+    const watchedDistrict = form.watch('district');
+    const websites = watchedState ? stateWebsites[watchedState] : [];
 
     const onSubmit = (data: DetailsFormValues) => {
       if (!user) {
@@ -217,6 +234,28 @@ export default function DetailsPage() {
                     </FormItem>
                 )}
                 />
+
+                {watchedState && watchedDistrict && websites && websites.length > 0 && (
+                    <Card className="mt-4 animate-in fade-in-50">
+                        <CardHeader>
+                            <CardTitle className="text-lg">State Agricultural Resources</CardTitle>
+                            <CardDescription>Here are some helpful websites for {indianStates.find(s => s.value === watchedState)?.label}:</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <ul className="space-y-2">
+                                {websites.map(site => (
+                                    <li key={site.url}>
+                                        <Link href={site.url} target="_blank" rel="noopener noreferrer" className="flex items-center text-sm text-primary hover:underline">
+                                            {site.name}
+                                            <ExternalLink className="ml-2 h-4 w-4" />
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </CardContent>
+                    </Card>
+                )}
+
             </CardContent>
             <CardFooter>
                 <Button className="w-full" type="submit" disabled={form.formState.isSubmitting}>Continue to Dashboard</Button>
@@ -227,3 +266,5 @@ export default function DetailsPage() {
     </div>
   );
 }
+
+    
