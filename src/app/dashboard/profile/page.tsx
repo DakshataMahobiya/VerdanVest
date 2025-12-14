@@ -230,7 +230,7 @@ export default function ProfilePage() {
                   />
                 </div>
               )}
-              <Button type="submit" disabled={form.formState.isSubmitting || isLoading}>Update Profile</Button>
+              <Button type="submit" disabled={form.formState.isSubmitting}>Update Profile</Button>
             </form>
           </Form>
         </CardContent>
