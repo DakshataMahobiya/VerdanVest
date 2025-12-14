@@ -168,7 +168,7 @@ export default function ProfilePage() {
                       <FormItem>
                         <FormLabel>Email</FormLabel>
                         <FormControl>
-                          <Input placeholder="Email" type="email" {...field} readOnly />
+                          <Input placeholder="Email" type="email" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
