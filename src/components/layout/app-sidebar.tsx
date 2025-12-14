@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/icons/logo';
 import { Separator } from '@/components/ui/separator';
-import { LayoutDashboard, Sprout, LineChart, Bell, Settings, BrainCircuit, User, Home, DollarSign } from 'lucide-react';
+import { LayoutDashboard, Sprout, LineChart, Bell, Settings, BrainCircuit, User, Home, DollarSign, CircleDollarSign } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -22,6 +22,7 @@ const navItems = [
   { href: '/dashboard/market-insights', icon: LineChart, label: 'Market Insights' },
   { href: '/dashboard/price-forecasting', icon: BrainCircuit, label: 'Price Forecasting' },
   { href: '/dashboard/crop-prices', icon: DollarSign, label: 'Crop Prices' },
+  { href: '/dashboard/profitability', icon: CircleDollarSign, label: 'Profitability' },
 ];
 
 export function AppSidebar() {
