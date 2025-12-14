@@ -41,6 +41,7 @@ export function Header() {
 
   const getPageTitle = (path: string) => {
     if (path.startsWith('/dashboard/investments')) return 'Investment Projects';
+    if (path.startsWith('/dashboard/my-portfolio')) return 'My Portfolio';
     if (path.startsWith('/dashboard/market-insights')) return 'Market Insights';
     if (path.startsWith('/dashboard/price-forecasting')) return 'Price Forecasting';
     if (path.startsWith('/dashboard/advisor')) return 'AI Investment Advisor';
@@ -62,7 +63,7 @@ export function Header() {
       
       {isUserLoading || !isClient ? (
         <Skeleton className="h-9 w-9 rounded-full" />
-      ) : (
+      ) : user ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="relative h-9 w-9 rounded-full">
@@ -101,7 +102,7 @@ export function Header() {
               </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
-      )}
+      ): null}
     </header>
   );
 }

@@ -12,13 +12,14 @@ import {
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/icons/logo';
 import { Separator } from '@/components/ui/separator';
-import { LayoutDashboard, Sprout, LineChart, Bell, Settings, BrainCircuit, User, Home, DollarSign, CircleDollarSign, Sparkles } from 'lucide-react';
+import { LayoutDashboard, Sprout, LineChart, Bell, Settings, BrainCircuit, User, Home, DollarSign, CircleDollarSign, Sparkles, FolderKanban } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const navItems = [
   { href: '/dashboard', icon: Home, label: 'Home' },
   { href: '/dashboard/investments', icon: Sprout, label: 'Investments' },
+  { href: '/dashboard/my-portfolio', icon: FolderKanban, label: 'My Portfolio' },
   { href: '/dashboard/market-insights', icon: LineChart, label: 'Market Insights' },
   { href: '/dashboard/price-forecasting', icon: BrainCircuit, label: 'Price Forecasting' },
   { href: '/dashboard/advisor', icon: Sparkles, label: 'AI Advisor' },
