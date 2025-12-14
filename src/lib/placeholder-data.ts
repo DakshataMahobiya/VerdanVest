@@ -1,0 +1,155 @@
+import type { Bar, Line, Pie } from 'recharts';
+import { Droplet, Leaf, Sun, Thermometer, Wind } from 'lucide-react';
+import { PlaceHolderImages } from './placeholder-images';
+
+export const investmentProjects = [
+  {
+    id: '1',
+    title: 'Sustainable Wheat Farming',
+    description: 'Invest in high-yield, drought-resistant wheat crops using sustainable agricultural practices.',
+    roi: 15,
+    risk: 'Low',
+    imageId: 'project-wheat',
+  },
+  {
+    id: '2',
+    title: 'Organic Corn Cultivation',
+    description: 'A project focused on organic corn farming, catering to the growing market for non-GMO products.',
+    roi: 18,
+    risk: 'Medium',
+    imageId: 'project-corn',
+  },
+  {
+    id: '3',
+    title: 'Premium Vineyard Development',
+    description: 'Cultivate premium grape varieties for the boutique wine industry. High-growth potential.',
+    roi: 25,
+    risk: 'High',
+    imageId: 'project-grapes',
+  },
+  {
+    id: '4',
+    title: 'Automated Soybean Harvest',
+    description: 'Utilizing AI-driven robotics for efficient soybean harvesting and processing.',
+    roi: 22,
+    risk: 'Medium',
+    imageId: 'project-soy',
+  },
+  {
+    id: '5',
+    title: 'Olive Oil Production',
+    description: 'From grove to bottle, an integrated project for producing extra virgin olive oil.',
+    roi: 19,
+    risk: 'Low',
+    imageId: 'project-olives',
+  },
+  {
+    id: '6',
+    title: 'Avocado Agribusiness',
+    description: 'Large-scale avocado plantation to meet the global demand for this superfood.',
+    roi: 28,
+    risk: 'High',
+    imageId: 'project-avocado',
+  },
+];
+
+export const dashboardStats = [
+  {
+    title: 'Total Investment',
+    value: '$1,250,000',
+    change: '+12.5%',
+    changeType: 'positive' as const,
+  },
+  {
+    title: 'Projected ROI',
+    value: '19.8%',
+    change: '-1.2%',
+    changeType: 'negative' as const,
+  },
+  {
+    title: 'Active Projects',
+    value: '6',
+    change: '+2',
+    changeType: 'positive' as const,
+  },
+  {
+    title: 'Harvests This Year',
+    value: '2',
+    change: 'On track',
+    changeType: 'neutral' as const,
+  },
+];
+
+export const performanceChartData = [
+  { month: 'Jan', performance: 65, goal: 80 },
+  { month: 'Feb', performance: 59, goal: 80 },
+  { month: 'Mar', performance: 80, goal: 80 },
+  { month: 'Apr', performance: 81, goal: 85 },
+  { month: 'May', performance: 85, goal: 85 },
+  { month: 'Jun', performance: 90, goal: 85 },
+  { month: 'Jul', performance: 88, goal: 90 },
+];
+
+export const performanceChartConfig = {
+  performance: {
+    label: 'Crop Performance',
+    color: 'hsl(var(--primary))',
+  },
+  goal: {
+    label: 'Performance Goal',
+    color: 'hsl(var(--accent))',
+  },
+} satisfies Parameters<typeof Bar | typeof Line>[0]['dataKey'];
+
+export const resourceUtilizationData = [
+  { name: 'Water', value: 45, fill: 'hsl(var(--chart-1))' },
+  { name: 'Fertilizer', value: 30, fill: 'hsl(var(--chart-2))' },
+  { name: 'Pesticides', value: 15, fill: 'hsl(var(--chart-3))' },
+  { name: 'Energy', value: 10, fill: 'hsl(var(--chart-4))' },
+];
+
+export const resourceUtilizationConfig = {
+  value: {
+    label: 'Used',
+  },
+  water: {
+    label: 'Water',
+  },
+  fertilizer: {
+    label: 'Fertilizer',
+  },
+  pesticides: {
+    label: 'Pesticides',
+  },
+  energy: {
+    label: 'Energy',
+  },
+} satisfies Parameters<typeof Pie>[0]['dataKey'];
+
+export const environmentalConditionsData = [
+  {
+    name: 'Temperature',
+    value: '24°C',
+    icon: Thermometer,
+  },
+  {
+    name: 'Humidity',
+    value: '68%',
+    icon: Droplet,
+  },
+  {
+    name: 'Soil Health',
+    value: 'Optimal',
+    icon: Leaf,
+  },
+  {
+    name: 'Sunlight',
+    value: '9h/day',
+    icon: Sun,
+  },
+  {
+    name: 'Wind Speed',
+    value: '12 km/h',
+    icon: Wind,
+  },
+];

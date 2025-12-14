@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "project-wheat",
+      "description": "Golden wheat field at sunset",
+      "imageUrl": "https://images.unsplash.com/photo-1596967302183-e9a3775a75ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d2hlYXQlMjBmaWVsZHxlbnwwfHx8fDE3NjU2MzY2MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wheat field"
+    },
+    {
+      "id": "project-corn",
+      "description": "Lush green cornfield under a blue sky",
+      "imageUrl": "https://images.unsplash.com/photo-1565522734001-f00e62ec8424?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JuJTIwZmllbGR8ZW58MHx8fHwxNzY1NjkyNjEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "corn field"
+    },
+    {
+      "id": "project-grapes",
+      "description": "Vineyard with ripe grapes ready for harvest",
+      "imageUrl": "https://images.unsplash.com/photo-1598172529551-fd2b96df7948?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx2aW5leWFyZCUyMGdyYXBlc3xlbnwwfHx8fDE3NjU2OTI2MTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vineyard grapes"
+    },
+    {
+      "id": "project-soy",
+      "description": "Soybean plantation in a vast field",
+      "imageUrl": "https://images.unsplash.com/photo-1630095829654-b734f5cb2b25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c295YmVhbiUyMGZpZWxkfGVufDB8fHx8MTc2NTYzOTM4NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soybean field"
+    },
+    {
+      "id": "project-olives",
+      "description": "Olive grove on a sunny hillside",
+      "imageUrl": "https://images.unsplash.com/photo-1678796734410-f6831f9e1f02?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxvbGl2ZSUyMGdyb3ZlfGVufDB8fHx8MTc2NTYxNDIzMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "olive grove"
+    },
+    {
+      "id": "project-avocado",
+      "description": "Avocado orchard with fruit-laden trees",
+      "imageUrl": "https://images.unsplash.com/photo-1757898419796-e471282770cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhdm9jYWRvJTIwb3JjaGFyZHxlbnwwfHx8fDE3NjU2OTI2MTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "avocado orchard"
+    }
+  ]
 }
