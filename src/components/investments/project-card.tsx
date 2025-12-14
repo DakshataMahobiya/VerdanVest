@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, DollarSign } from 'lucide-react';
+import { ArrowRight, IndianRupee } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 type Project = {
@@ -45,7 +45,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <CardTitle className="font-headline">{project.title}</CardTitle>
         <div className="flex items-center justify-between pt-2">
           <div className="flex items-center gap-2 text-primary">
-            <DollarSign className="h-5 w-5" />
+            <IndianRupee className="h-5 w-5" />
             <span className="text-lg font-bold">{project.roi}% ROI</span>
           </div>
           <Badge variant={riskVariant}>{project.risk} Risk</Badge>

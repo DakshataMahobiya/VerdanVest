@@ -56,7 +56,7 @@ export const investmentProjects = [
 export const dashboardStats = [
   {
     title: 'Total Investment',
-    value: '$1,250,000',
+    value: '₹9,25,00,000',
     change: '+12.5%',
     changeType: 'positive' as const,
   },

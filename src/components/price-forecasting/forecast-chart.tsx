@@ -44,13 +44,13 @@ export function ForecastChart({ forecastData }: ForecastChartProps) {
           tickLine={false}
           axisLine={false}
           tickMargin={8}
-          tickFormatter={(value) => `$${value.toFixed(2)}`}
+          tickFormatter={(value) => `₹${value.toFixed(2)}`}
         />
         <ChartTooltip
           cursor={false}
           content={<ChartTooltipContent 
             labelFormatter={(label) => `Day ${label}`}
-            formatter={(value) => [`$${(value as number).toFixed(2)}`, 'Price']}
+            formatter={(value) => [`₹${(value as number).toFixed(2)}`, 'Price']}
           />}
         />
         <Line
