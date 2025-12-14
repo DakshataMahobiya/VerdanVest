@@ -2,6 +2,22 @@ import type { Bar, Line, Pie } from 'recharts';
 import { Droplet, Leaf, Sun, Thermometer, Wind } from 'lucide-react';
 import { PlaceHolderImages } from './placeholder-images';
 
+function generatePriceHistory(basePrice: number) {
+  const history = [];
+  const today = new Date();
+  for (let i = 10; i > 0; i--) {
+    const date = new Date(today);
+    date.setDate(today.getDate() - i);
+    const priceFluctuation = (Math.random() - 0.5) * (basePrice * 0.1);
+    const price = basePrice + priceFluctuation;
+    history.push({
+      date: date.toISOString().split('T')[0],
+      price: parseFloat(price.toFixed(2)),
+    });
+  }
+  return history;
+}
+
 export const investmentProjects = [
   {
     id: '1',
@@ -11,6 +27,8 @@ export const investmentProjects = [
     risk: 'Low',
     imageId: 'project-wheat',
     currentPrice: 2050,
+    lastYearPrice: 1980,
+    priceHistory: generatePriceHistory(2050),
   },
   {
     id: '2',
@@ -20,6 +38,8 @@ export const investmentProjects = [
     risk: 'Medium',
     imageId: 'project-corn',
     currentPrice: 2100,
+    lastYearPrice: 2050,
+    priceHistory: generatePriceHistory(2100),
   },
     {
     id: '7',
@@ -29,6 +49,8 @@ export const investmentProjects = [
     risk: 'Medium',
     imageId: 'project-rice',
     currentPrice: 3500,
+    lastYearPrice: 3300,
+    priceHistory: generatePriceHistory(3500),
   },
   {
     id: '3',
@@ -38,6 +60,8 @@ export const investmentProjects = [
     risk: 'High',
     imageId: 'project-grapes',
     currentPrice: 8500,
+    lastYearPrice: 8200,
+    priceHistory: generatePriceHistory(8500),
   },
   {
     id: '4',
@@ -47,6 +71,8 @@ export const investmentProjects = [
     risk: 'Medium',
     imageId: 'project-soy',
     currentPrice: 4500,
+    lastYearPrice: 4600,
+    priceHistory: generatePriceHistory(4500),
   },
   {
     id: '5',
@@ -56,6 +82,8 @@ export const investmentProjects = [
     risk: 'Low',
     imageId: 'project-olives',
     currentPrice: 750,
+    lastYearPrice: 720,
+    priceHistory: generatePriceHistory(750),
   },
   {
     id: '6',
@@ -65,6 +93,8 @@ export const investmentProjects = [
     risk: 'High',
     imageId: 'project-avocado',
     currentPrice: 1200,
+    lastYearPrice: 1100,
+    priceHistory: generatePriceHistory(1200),
   },
 ];
 
