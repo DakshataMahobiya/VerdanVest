@@ -1,3 +1,4 @@
+
 'use client';
 import { useState } from 'react';
 import {
@@ -56,9 +57,9 @@ export default function CropPricesPage() {
           const isPositiveLastYear = lastYearChange >= 0;
 
           return (
-            <Card key={project.id} as={AccordionItem} value={`item-${index}`} className="overflow-hidden">
-                <div className='p-4'>
-                <AccordionTrigger className="p-0 hover:no-underline">
+            <AccordionItem key={project.id} value={`item-${index}`}>
+              <Card className="overflow-hidden">
+                <AccordionTrigger className="p-4 hover:no-underline">
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full text-left">
                     <div className="font-medium">{project.title}</div>
                     <div>
@@ -82,8 +83,6 @@ export default function CropPricesPage() {
                     </div>
                   </div>
                   </AccordionTrigger>
-                </div>
-
               <AccordionContent>
                 <div className="p-6 pt-0 border-t">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
@@ -107,7 +106,8 @@ export default function CropPricesPage() {
                   </div>
                 </div>
               </AccordionContent>
-            </Card>
+              </Card>
+            </AccordionItem>
           );
         })}
       </Accordion>
