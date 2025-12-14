@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { generateForecast } from '@/app/dashboard/price-forecasting/actions';
 import { Button } from '@/components/ui/button';
@@ -35,6 +35,34 @@ function SubmitButton() {
   );
 }
 
+// This component ensures the Select component is only rendered on the client side
+function ClientOnlySelect({ name, options }: { name: string, options: string[] }) {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    // You can return a placeholder or null on the server
+    return null;
+  }
+
+  return (
+    <Select name={name} required>
+      <SelectTrigger className="flex-grow">
+        <SelectValue placeholder="Select a crop to analyze..." />
+      </SelectTrigger>
+      <SelectContent>
+        {options.map((crop) => (
+          <SelectItem key={crop} value={crop}>{crop}</SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
+
+
 export function ForecastAnalyzer() {
   const initialState = { data: null, error: null };
   const [state, formAction] = useActionState(generateForecast, initialState);
@@ -47,16 +75,7 @@ export function ForecastAnalyzer() {
       <Card>
         <CardContent className="p-6">
           <form action={formAction} className="flex flex-col gap-4 sm:flex-row">
-            <Select name="cropName" required>
-              <SelectTrigger className="flex-grow">
-                <SelectValue placeholder="Select a crop to analyze..." />
-              </SelectTrigger>
-              <SelectContent>
-                {cropOptions.map((crop) => (
-                  <SelectItem key={crop} value={crop}>{crop}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+             <ClientOnlySelect name="cropName" options={cropOptions} />
             <SubmitButton />
           </form>
         </CardContent>
