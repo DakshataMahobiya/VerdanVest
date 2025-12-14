@@ -2,13 +2,22 @@ import type { Bar, Line, Pie } from 'recharts';
 import { Droplet, Leaf, Sun, Thermometer, Wind } from 'lucide-react';
 import { PlaceHolderImages } from './placeholder-images';
 
-function generatePriceHistory(basePrice: number) {
+function createSeededRandom(seed: number) {
+  let state = seed;
+  return function() {
+    state = (state * 9301 + 49297) % 233280;
+    return state / 233280;
+  };
+}
+
+function generatePriceHistory(basePrice: number, seed: number) {
   const history = [];
   const today = new Date();
+  const seededRandom = createSeededRandom(seed);
   for (let i = 10; i > 0; i--) {
     const date = new Date(today);
     date.setDate(today.getDate() - i);
-    const priceFluctuation = (Math.random() - 0.5) * (basePrice * 0.1);
+    const priceFluctuation = (seededRandom() - 0.5) * (basePrice * 0.1);
     const price = basePrice + priceFluctuation;
     history.push({
       date: date.toISOString().split('T')[0],
@@ -28,7 +37,7 @@ export const investmentProjects = [
     imageId: 'project-wheat',
     currentPrice: 2050,
     lastYearPrice: 1980,
-    priceHistory: generatePriceHistory(2050),
+    priceHistory: generatePriceHistory(2050, 1),
   },
   {
     id: '2',
@@ -39,7 +48,7 @@ export const investmentProjects = [
     imageId: 'project-corn',
     currentPrice: 2100,
     lastYearPrice: 2050,
-    priceHistory: generatePriceHistory(2100),
+    priceHistory: generatePriceHistory(2100, 2),
   },
     {
     id: '7',
@@ -50,7 +59,7 @@ export const investmentProjects = [
     imageId: 'project-rice',
     currentPrice: 3500,
     lastYearPrice: 3300,
-    priceHistory: generatePriceHistory(3500),
+    priceHistory: generatePriceHistory(3500, 7),
   },
   {
     id: '3',
@@ -61,7 +70,7 @@ export const investmentProjects = [
     imageId: 'project-grapes',
     currentPrice: 8500,
     lastYearPrice: 8200,
-    priceHistory: generatePriceHistory(8500),
+    priceHistory: generatePriceHistory(8500, 3),
   },
   {
     id: '4',
@@ -72,7 +81,7 @@ export const investmentProjects = [
     imageId: 'project-soy',
     currentPrice: 4500,
     lastYearPrice: 4600,
-    priceHistory: generatePriceHistory(4500),
+    priceHistory: generatePriceHistory(4500, 4),
   },
   {
     id: '5',
@@ -83,7 +92,7 @@ export const investmentProjects = [
     imageId: 'project-olives',
     currentPrice: 750,
     lastYearPrice: 720,
-    priceHistory: generatePriceHistory(750),
+    priceHistory: generatePriceHistory(750, 5),
   },
   {
     id: '6',
@@ -94,7 +103,7 @@ export const investmentProjects = [
     imageId: 'project-avocado',
     currentPrice: 1200,
     lastYearPrice: 1100,
-    priceHistory: generatePriceHistory(1200),
+    priceHistory: generatePriceHistory(1200, 6),
   },
 ];
 
