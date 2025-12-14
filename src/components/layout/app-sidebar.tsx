@@ -11,11 +11,12 @@ import {
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/icons/logo';
 import { Separator } from '@/components/ui/separator';
-import { LayoutDashboard, Sprout, LineChart, Bell, Settings, BrainCircuit, User } from 'lucide-react';
+import { LayoutDashboard, Sprout, LineChart, Bell, Settings, BrainCircuit, User, Home } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const navItems = [
+  { href: '/dashboard', icon: Home, label: 'Home' },
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/dashboard/investments', icon: Sprout, label: 'Investments' },
   { href: '/dashboard/market-insights', icon: LineChart, label: 'Market Insights' },
