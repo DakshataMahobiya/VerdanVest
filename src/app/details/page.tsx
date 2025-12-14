@@ -39,6 +39,52 @@ const detailsFormSchema = z.object({
 
 type DetailsFormValues = z.infer<typeof detailsFormSchema>;
 
+const indianStates = [
+    { value: 'AN', label: 'Andaman and Nicobar Islands' },
+    { value: 'AP', label: 'Andhra Pradesh' },
+    { value: 'AR', label: 'Arunachal Pradesh' },
+    { value: 'AS', label: 'Assam' },
+    { value: 'BR', label: 'Bihar' },
+    { value: 'CH', label: 'Chandigarh' },
+    { value: 'CT', label: 'Chhattisgarh' },
+    { value: 'DN', label: 'Dadra and Nagar Haveli and Daman and Diu' },
+    { value: 'DL', label: 'Delhi' },
+    { value: 'GA', label: 'Goa' },
+    { value: 'GJ', label: 'Gujarat' },
+    { value: 'HR', label: 'Haryana' },
+    { value: 'HP', label: 'Himachal Pradesh' },
+    { value: 'JK', label: 'Jammu and Kashmir' },
+    { value: 'JH', label: 'Jharkhand' },
+    { value: 'KA', label: 'Karnataka' },
+    { value: 'KL', label: 'Kerala' },
+    { value: 'LA', label: 'Ladakh' },
+    { value: 'LD', label: 'Lakshadweep' },
+    { value: 'MP', label: 'Madhya Pradesh' },
+    { value: 'MH', label: 'Maharashtra' },
+    { value: 'MN', label: 'Manipur' },
+    { value: 'ML', label: 'Meghalaya' },
+    { value: 'MZ', label: 'Mizoram' },
+    { value: 'NL', label: 'Nagaland' },
+    { value: 'OR', label: 'Odisha' },
+    { value: 'PY', label: 'Puducherry' },
+    { value: 'PB', label: 'Punjab' },
+    { value: 'RJ', label: 'Rajasthan' },
+    { value: 'SK', label: 'Sikkim' },
+    { value: 'TN', label: 'Tamil Nadu' },
+    { value: 'TG', label: 'Telangana' },
+    { value: 'TR', label: 'Tripura' },
+    { value: 'UP', label: 'Uttar Pradesh' },
+    { value: 'UT', label: 'Uttarakhand' },
+    { value: 'WB', label: 'West Bengal' },
+];
+
+const districtsByState: Record<string, { value: string, label: string }[]> = {
+    MH: [{value: 'pune', label: 'Pune'}, {value: 'mumbai', label: 'Mumbai'}, {value: 'nagpur', label: 'Nagpur'}],
+    KA: [{value: 'bangalore', label: 'Bangalore'}, {value: 'mysore', label: 'Mysore'}, {value: 'hubli', label: 'Hubli'}],
+    PB: [{value: 'amritsar', label: 'Amritsar'}, {value: 'ludhiana', label: 'Ludhiana'}, {value: 'jalandhar', label: 'Jalandhar'}],
+    // Add more districts for other states
+};
+
 
 export default function DetailsPage() {
     const router = useRouter();
@@ -54,6 +100,8 @@ export default function DetailsPage() {
         soilType: '',
       }
     });
+
+    const watchedState = form.watch('state');
 
     const onSubmit = (data: DetailsFormValues) => {
       if (!user) {
@@ -125,9 +173,9 @@ export default function DetailsPage() {
                         </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                            <SelectItem value="maharashtra">Maharashtra</SelectItem>
-                            <SelectItem value="karnataka">Karnataka</SelectItem>
-                            <SelectItem value="punjab">Punjab</SelectItem>
+                            {indianStates.map(state => (
+                                <SelectItem key={state.value} value={state.value}>{state.label}</SelectItem>
+                            ))}
                         </SelectContent>
                     </Select>
                     <FormMessage />
@@ -140,16 +188,16 @@ export default function DetailsPage() {
                 render={({ field }) => (
                     <FormItem>
                     <FormLabel>District</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} defaultValue={field.value} disabled={!watchedState}>
                         <FormControl>
                         <SelectTrigger>
                             <SelectValue placeholder="Select your district" />
                         </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                            <SelectItem value="pune">Pune</SelectItem>
-                            <SelectItem value="bangalore">Bangalore</SelectItem>
-                            <SelectItem value="amritsar">Amritsar</SelectItem>
+                            {(districtsByState[watchedState] || []).map(district => (
+                                <SelectItem key={district.value} value={district.value}>{district.label}</SelectItem>
+                            ))}
                         </SelectContent>
                     </Select>
                     <FormMessage />
