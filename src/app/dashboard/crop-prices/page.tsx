@@ -37,7 +37,7 @@ export default function CropPricesPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {investmentProjects.map((project) => (
+            {investmentProjects.sort((a, b) => a.title.localeCompare(b.title)).map((project) => (
               <TableRow key={project.id}>
                 <TableCell className="font-medium">{project.title}</TableCell>
                 <TableCell>

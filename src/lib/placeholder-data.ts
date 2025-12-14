@@ -21,6 +21,15 @@ export const investmentProjects = [
     imageId: 'project-corn',
     currentPrice: 2100,
   },
+    {
+    id: '7',
+    title: 'Basmati Rice Cultivation',
+    description: 'Cultivation of premium Basmati rice known for its aroma and long grains.',
+    roi: 20,
+    risk: 'Medium',
+    imageId: 'project-rice',
+    currentPrice: 3500,
+  },
   {
     id: '3',
     title: 'Premium Vineyard Development',
@@ -74,8 +83,8 @@ export const dashboardStats = [
   },
   {
     title: 'Active Projects',
-    value: '6',
-    change: '+2',
+    value: '7',
+    change: '+1',
     changeType: 'positive' as const,
   },
   {
@@ -86,15 +95,45 @@ export const dashboardStats = [
   },
 ];
 
-export const performanceChartData = [
-  { month: 'Jan', performance: 65, goal: 80 },
-  { month: 'Feb', performance: 59, goal: 80 },
-  { month: 'Mar', performance: 80, goal: 80 },
-  { month: 'Apr', performance: 81, goal: 85 },
-  { month: 'May', performance: 85, goal: 85 },
-  { month: 'Jun', performance: 90, goal: 85 },
-  { month: 'Jul', performance: 88, goal: 90 },
-];
+export const performanceChartData = {
+  Overall: [
+    { month: 'Jan', performance: 65, goal: 80 },
+    { month: 'Feb', performance: 59, goal: 80 },
+    { month: 'Mar', performance: 80, goal: 80 },
+    { month: 'Apr', performance: 81, goal: 85 },
+    { month: 'May', performance: 85, goal: 85 },
+    { month: 'Jun', performance: 90, goal: 85 },
+    { month: 'Jul', performance: 88, goal: 90 },
+  ],
+  Wheat: [
+    { month: 'Jan', performance: 70, goal: 75 },
+    { month: 'Feb', performance: 65, goal: 75 },
+    { month: 'Mar', performance: 78, goal: 80 },
+    { month: 'Apr', performance: 82, goal: 80 },
+    { month: 'May', performance: 88, goal: 85 },
+    { month: 'Jun', performance: 92, goal: 90 },
+    { month: 'Jul', performance: 90, goal: 90 },
+  ],
+  Rice: [
+    { month: 'Jan', performance: 60, goal: 85 },
+    { month: 'Feb', performance: 62, goal: 85 },
+    { month: 'Mar', performance: 75, goal: 85 },
+    { month: 'Apr', performance: 78, goal: 88 },
+    { month: 'May', performance: 82, goal: 88 },
+    { month: 'Jun', performance: 85, goal: 90 },
+    { month: 'Jul', performance: 84, goal: 90 },
+  ],
+  Corn: [
+    { month: 'Jan', performance: 55, goal: 70 },
+    { month: 'Feb', performance: 58, goal: 70 },
+    { month: 'Mar', performance: 65, goal: 75 },
+    { month: 'Apr', performance: 70, goal: 75 },
+    { month: 'May', performance: 72, goal: 80 },
+    { month: 'Jun', performance: 78, goal: 80 },
+    { month: 'Jul', performance: 75, goal: 80 },
+  ],
+};
+
 
 export const performanceChartConfig = {
   performance: {

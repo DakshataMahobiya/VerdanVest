@@ -17,19 +17,40 @@ import {
 } from '@/components/ui/chart';
 import { performanceChartData, performanceChartConfig } from '@/lib/placeholder-data';
 import type { ComponentProps } from 'react';
+import { useState } from 'react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export function PerformanceChart(props: ComponentProps<typeof Card>) {
+  const [selectedCrop, setSelectedCrop] = useState('Overall');
+  const chartData = performanceChartData[selectedCrop as keyof typeof performanceChartData] || [];
+
   return (
     <Card {...props}>
-      <CardHeader>
-        <CardTitle>Crop Performance Overview</CardTitle>
-        <CardDescription>Monthly performance vs. goal</CardDescription>
+      <CardHeader className="flex flex-row items-start justify-between">
+        <div>
+          <CardTitle>Crop Performance Overview</CardTitle>
+          <CardDescription>Monthly performance vs. goal for {selectedCrop}</CardDescription>
+        </div>
+        <div className="w-[150px]">
+          <Select value={selectedCrop} onValueChange={setSelectedCrop}>
+            <SelectTrigger>
+              <SelectValue placeholder="Select Crop" />
+            </SelectTrigger>
+            <SelectContent>
+              {Object.keys(performanceChartData).map((crop) => (
+                <SelectItem key={crop} value={crop}>
+                  {crop}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </CardHeader>
       <CardContent>
         <ChartContainer config={performanceChartConfig} className="h-[300px] w-full">
           <LineChart
             accessibilityLayer
-            data={performanceChartData}
+            data={chartData}
             margin={{
               left: 12,
               right: 12,

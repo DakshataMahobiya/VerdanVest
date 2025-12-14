@@ -37,7 +37,7 @@ function SubmitButton() {
 export function ForecastAnalyzer() {
   const initialState = { data: null, error: null };
   const [state, formAction] = useActionState(generateForecast, initialState);
-  const cropOptions = investmentProjects.map(p => p.title);
+  const cropOptions = investmentProjects.map(p => p.title).sort((a,b) => a.localeCompare(b));
   const recommendation = state.data?.recommendation;
 
   return (

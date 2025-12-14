@@ -13,6 +13,12 @@
       "imageHint": "corn field"
     },
     {
+      "id": "project-rice",
+      "description": "Verdant rice paddy fields in terraced landscape",
+      "imageUrl": "https://images.unsplash.com/photo-1595431653457-4a0b23b53c15?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyaWNlJTIwcGFkZHl8ZW58MHx8fHwxNzY1Njk4ODUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rice paddy"
+    },
+    {
       "id": "project-grapes",
       "description": "Vineyard with ripe grapes ready for harvest",
       "imageUrl": "https://images.unsplash.com/photo-1598172529551-fd2b96df7948?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx2aW5leWFyZCUyMGdyYXBlc3xlbnwwfHx8fDE3NjU2OTI2MTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
