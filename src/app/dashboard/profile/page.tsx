@@ -74,12 +74,14 @@ export default function ProfilePage() {
       form.reset({
         ...form.getValues(),
         email: user.email || '',
+        firstName: user.displayName?.split(' ')[0] || '',
+        lastName: user.displayName?.split(' ')[1] || '',
         profilePictureUrl: user.photoURL || `https://picsum.photos/seed/${user.uid}/100/100`,
       });
     }
   }, [profileData, user, form]);
 
-  const onSubmit = (data: ProfileFormValues) => {
+  const onSubmit = async (data: ProfileFormValues) => {
     if (!user || !docRef) return;
     
     const dataToSave = {
